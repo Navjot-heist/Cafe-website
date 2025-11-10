@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Online - The Coffee Corner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+           font-family: Arial, Helvetica, sans-serif;
+            color: #e0e0e0;
+             background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
+            min-height: 100vh;
+        }
+
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 1.5rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #D4A574;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #D4A574;
+            transform: translateY(-2px);
+        }
+
+        .order-header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(180deg, rgba(212, 165, 116, 0.1) 0%, transparent 100%);
+        }
+
+        .order-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            margin-top: 50px;
+            background: linear-gradient(45deg, #d4a574, #f4d03f, #d4a574);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .order-header p {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            font-style: italic;
+        }
+
+        .order-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px 100px;
+        }
+
+        .category-section {
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-title {
+            font-size: 2.5rem;
+            color: #d4a574;
+            margin-bottom: 40px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4a574, transparent);
+        }
+
+        .order-form {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            margin-bottom: 60px;
+        }
+
+        .form-section-title {
+            font-size: 1.8rem;
+            color: #d4a574;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #d4a574;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 10px;
+            color: #e0e0e0;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d4a574;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(212, 165, 116, 0.2);
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .menu-item:hover::before {
+            left: 100%;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212, 165, 116, 0.3);
+            border-color: rgba(212, 165, 116, 0.5);
+        }
+
+        .item-icon {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .item-name {
+            font-size: 1.4rem;
+            color: #f0e6d2;
+            font-weight: 600;
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            color: #d4a574;
+            font-weight: 700;
+        }
+
+        .item-description {
+            color: #b0b0b0;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-selector label {
+            color: #d4a574;
+            font-weight: 500;
+        }
+
+        .quantity-selector input {
+            width: 80px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 8px;
+            color: #e0e0e0;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .quantity-selector input:focus {
+            outline: none;
+            border-color: #d4a574;
+            box-shadow: 0 0 10px rgba(212, 165, 116, 0.3);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #d4a574;
+        }
+
+        .checkbox-group label {
+            color: #b0b0b0;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .order-btn {
+            padding: 18px 60px;
+            background: linear-gradient(135deg, #d4a574, #c4956a);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.4);
+        }
+
+        .order-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212, 165, 116, 0.6);
+            background: linear-gradient(135deg, #e0b584, #d4a574);
+        }
+
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: #d4a574;
+            border-radius: 50%;
+            opacity: 0.3;
+            pointer-events: none;
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% { opacity: 0.3; }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .particle:nth-child(1) { left: 15%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 35%; animation-delay: 4s; }
+        .particle:nth-child(3) { left: 55%; animation-delay: 8s; }
+        .particle:nth-child(4) { left: 75%; animation-delay: 2s; }
+        .particle:nth-child(5) { left: 90%; animation-delay: 6s; }
+
+        footer {
+            background: linear-gradient(180deg, transparent 0%, #050505 50%);
+            color: #b0b0b0;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(212, 165, 116, 0.2);
+        }
+.coffee-bean {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #D4A574;
+            border-radius: 50% 50% 30% 50%;
+            opacity: 0.3;
+            animation: float 8s infinite ease-in-out;
+        }
+
+         @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+            }
+        } 
+
+       .bean1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .bean2 { top: 60%; left: 85%; animation-delay: 0s; }
+        .bean3 { top: 40%; right: 15%; animation-delay: 0s; }
+        .bean4 { top: 70%; right: 75%; animation-delay: 0s; }
+        .bean5 { top: 90%; right: 85%; animation-delay: 0s; }
+        .bean6 { top: 20%; right: 55%; animation-delay: 0s; }
+
+
+    </style>
+</head>
+<body>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <div class="coffee-bean bean1"></div>
+    <div class="coffee-bean bean2"></div>
+    <div class="coffee-bean bean3"></div>
+    <div class="coffee-bean bean4"></div>
+    <div class="coffee-bean bean5"></div>
+    <div class="coffee-bean bean6"></div>
+
+
+    <nav>
+        <div class="logo">☕ Café Aroma</div>
+        <ul class="nav-links">
+            <li><a href="ca2home.html">Home</a></li>
+            <li><a href="ca2menu.html">Menu</a></li>
+            <li><a href="ca3contact.html">Contact</a></li>
+            <li><a href="ca2order.html">Order online</a></li>
+        </ul>
+    </nav>
+
+    <div class="order-header">
+        <h1>Order Online</h1>
+        <p>Fresh coffee delivered to your door</p>
+    </div>
+
+    <div class="order-container">
+        <form class="order-form" onsubmit="return handleOrder(event)">
+            <!-- Coffee Selection -->
+            <div class="category-section">
+                <h2 class="category-title">☕ Coffee</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-icon">☕</div>
+                        <div class="item-header">
+                            <div class="item-name">Espresso</div>
+                            <div class="item-price">₹150</div>
+                        </div>
+                        <div class="item-description">Rich and bold shot of perfectly extracted espresso</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="espresso" min="0" max="20" value="0">
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-icon">☕</div>
+                        <div class="item-header">
+                            <div class="item-name">Cappuccino</div>
+                            <div class="item-price">180₹</div>
+                        </div>
+                        <div class="item-description">Espresso topped with steamed milk and velvety foam</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="cappuccino" min="0" max="20" value="0">
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-icon">☕</div>
+                        <div class="item-header">
+                            <div class="item-name">Latte</div>
+                            <div class="item-price">₹110</div>
+                        </div>
+                        <div class="item-description">Smooth espresso with steamed milk and microfoam</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="latte" min="0" max="20" value="0">
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="latte-iced" name="latte-iced">
+                            <label for="latte-iced">Make it Iced</label>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-icon">☕</div>
+                        <div class="item-header">
+                            <div class="item-name">Caramel Macchiato</div>
+                            <div class="item-price">₹220</div>
+                        </div>
+                        <div class="item-description">Espresso with vanilla syrup and rich caramel drizzle</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="caramel-macchiato" min="0" max="20" value="0">
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-icon">☕</div>
+                        <div class="item-header">
+                            <div class="item-name">Mocha</div>
+                            <div class="item-price">₹200</div>
+                        </div>
+                        <div class="item-description">Espresso with chocolate syrup and whipped cream</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="mocha" min="0" max="20" value="0">
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-icon">☕</div>
+                        <div class="item-header">
+                            <div class="item-name">Americano</div>
+                            <div class="item-price">₹190</div>
+                        </div>
+                        <div class="item-description">Espresso diluted with hot water for smooth taste</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="americano" min="0" max="20" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pastries Selection -->
+            <div class="category-section">
+                <h2 class="category-title">🥐 Pastries</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-icon">🥐</div>
+                        <div class="item-header">
+                            <div class="item-name">Croissant</div>
+                            <div class="item-price">₹250</div>
+                        </div>
+                        <div class="item-description">Buttery, flaky French croissant baked fresh</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="croissant" min="0" max="20" value="0">
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-icon">🧁</div>
+                        <div class="item-header">
+                            <div class="item-name">Chocolate Muffin</div>
+                            <div class="item-price">₹280</div>
+                        </div>
+                        <div class="item-description">Moist chocolate muffin loaded with chocolate chips</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="muffin" min="0" max="20" value="0">
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-icon">🥐</div>
+                        <div class="item-header">
+                            <div class="item-name">Blueberry Scone</div>
+                            <div class="item-price">₹170</div>
+                        </div>
+                        <div class="item-description">Traditional scone with fresh blueberries and glaze</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="scone" min="0" max="20" value="0">
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-icon">🥐</div>
+                        <div class="item-header">
+                            <div class="item-name">Cinnamon Roll</div>
+                            <div class="item-price">₹220</div>
+                        </div>
+                        <div class="item-description">Warm, gooey roll with cream cheese frosting</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="cinnamon-roll" min="0" max="20" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Specialty Drinks -->
+            <div class="category-section">
+                <h2 class="category-title">🍹 Specialty Drinks</h2>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-icon">🍵</div>
+                        <div class="item-header">
+                            <div class="item-name">Chai Latte</div>
+                            <div class="item-price">₹90</div>
+                        </div>
+                        <div class="item-description">Aromatic blend of spiced tea with steamed milk</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="chai" min="0" max="20" value="0">
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-icon">🍵</div>
+                        <div class="item-header">
+                            <div class="item-name">Matcha Latte</div>
+                            <div class="item-price">₹100</div>
+                        </div>
+                        <div class="item-description">Premium Japanese matcha whisked with steamed milk</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="matcha" min="0" max="20" value="0">
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-icon">☕</div>
+                        <div class="item-header">
+                            <div class="item-name">Hot Chocolate</div>
+                            <div class="item-price">₹80</div>
+                        </div>
+                        <div class="item-description">Rich Belgian chocolate with steamed milk</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="hot-chocolate" min="0" max="20" value="0">
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="item-icon">🥣</div>
+                        <div class="item-header">
+                            <div class="item-name">Smoothie Bowl</div>
+                            <div class="item-price">₹200</div>
+                        </div>
+                        <div class="item-description">Acai or mixed berry with granola and fresh fruits</div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <input type="number" name="smoothie" min="0" max="20" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+            <!-- Special Instructions -->
+            <div class="form-group">
+                <label for="instructions">Special Instructions (Optional)</label>
+                <textarea id="instructions" name="instructions" rows="4" placeholder="Any special requests or dietary restrictions..."></textarea>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form-section-title">💳 Payment Method</div>
+            <div class="form-group">
+                <label for="payment">Choose Payment Method *</label>
+                <select id="payment" name="payment" required>
+                    <option value="">Select Payment Option</option>
+                    <option value="cash">Cash on Delivery</option>
+                    <option value="card">Credit/Debit Card</option>
+                    <option value="online">Net banking</option>
+                    <option value="wallet">UPI</option>
+                </select>
+            </div>
+
+            <div class="submit-section">
+                <button type="submit" class="order-btn">Place Order</button>
+            </div>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 The Coffee Corner. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function handleOrder(e) {
+            e.preventDefault();
+            alert('Thank you! Your order has been received. We\'ll process it soon!');
+            return false;
+        }
+    </script>
+</body>
+</html>

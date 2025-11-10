@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Aroma - Fresh Coffee Daily</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+              background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
+        }
+
+        nav {   
+            position: fixed;
+            width: 100%;
+            padding: 1.5rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #D4A574;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #D4A574;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                         center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212,165,116,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        .hero-content {
+            z-index: 1;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            animation: slideDown 1s ease-out;
+            
+        }
+
+         @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        } 
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, #D4A574 0%, #B8864A 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(212,165,116,0.4);
+            transition: all 0.4s;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1s forwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212,165,116,0.6);
+            background: linear-gradient(135deg, #B8864A 0%, #D4A574 100%);
+        }
+
+        .coffee-bean {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #D4A574;
+            border-radius: 50% 50% 30% 50%;
+            opacity: 0.3;
+            animation: float 8s infinite ease-in-out;
+        }
+
+         @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-50px) rotate(180deg);
+            }
+        } 
+
+        .bean1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .bean2 { top: 60%; left: 85%; animation-delay: 0s; }
+        .bean3 { top: 40%; right: 15%; animation-delay: 0s; }
+        .bean4 { top: 70%; right: 75%; animation-delay: 0s; }
+        .bean5 { top: 90%; right: 85%; animation-delay: 0s; }
+        .bean6 { top: 20%; right: 55%; animation-delay: 0s; }
+        .bean7 { top: 80%; right: 35%; animation-delay: 0s; }
+    </style>
+</head>
+<body>
+    <div class="coffee-bean bean1"></div>
+    <div class="coffee-bean bean2"></div>
+    <div class="coffee-bean bean3"></div>
+    <div class="coffee-bean bean4"></div>
+    <div class="coffee-bean bean5"></div>
+    <div class="coffee-bean bean6"></div>
+    <div class="coffee-bean bean7"></div>
+
+    <nav>
+        <div class="logo">☕ Café Aroma</div>
+        <ul class="nav-links">
+            <li><a href="ca2home.html">Home</a></li>
+            <li><a href="ca2menu.html">Menu</a></li>
+            <li><a href="ca3contact.html">Contact</a></li>
+            <li><a href="ca2order.html">Order online</a></li>
+            <li><a href="ca2calculator2.html">Calculate</a></li>
+        </ul>
+    </nav>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Café Aroma</h1>
+            <p>Fresh Coffee, Fresh Start</p>
+            <a href="ca2images.html" class="cta-button">Explore our cafe</a>
+        </div>
+    </section>
+
+
+</body>
+</html>

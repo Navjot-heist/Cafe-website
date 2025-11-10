@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Our Cafe - The Coffee Corner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
+            min-height: 100vh;
+        }
+
+        .gallery-header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(180deg, rgba(212, 165, 116, 0.1) 0%, transparent 100%);
+        }
+
+        .gallery-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            margin-top: 50px;
+            background: linear-gradient(45deg, #d4a574, #f4d03f, #d4a574);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .gallery-header p {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            font-style: italic;
+        }
+
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px 100px;
+        }
+
+        .intro-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .intro-section p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #b0b0b0;
+        }
+
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 25px;
+            color: #b0b0b0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, #d4a574, #c4956a);
+            color: white;
+            border-color: #d4a574;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.4);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 165, 116, 0.3);
+            border-color: rgba(212, 165, 116, 0.5);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.3), rgba(212, 165, 116, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .image-container img {
+            transform: scale(1.1);
+        }
+
+        .image-placeholder {
+            font-size: 4rem;
+            opacity: 0.5;
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .gallery-item:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .image-caption {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .item-info {
+            padding: 20px;
+        }
+
+        .item-title {
+            font-size: 1.4rem;
+            color: #f0e6d2;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .item-description {
+            color: #b0b0b0;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .item-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(212, 165, 116, 0.2);
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: #d4a574;
+            margin-top: 10px;
+        }
+
+        .featured-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .featured-section h2 {
+            font-size: 2.5rem;
+            color: #d4a574;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .featured-section p {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .visit-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #d4a574, #c4956a);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .visit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212, 165, 116, 0.6);
+            background: linear-gradient(135deg, #e0b584, #d4a574);
+        }
+
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: #d4a574;
+            border-radius: 50%;
+            opacity: 0.3;
+            pointer-events: none;
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% { opacity: 0.3; }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .particle:nth-child(1) { left: 15%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 35%; animation-delay: 4s; }
+        .particle:nth-child(3) { left: 55%; animation-delay: 8s; }
+        .particle:nth-child(4) { left: 75%; animation-delay: 2s; }
+        .particle:nth-child(5) { left: 90%; animation-delay: 6s; }
+
+        footer {
+            background: linear-gradient(180deg, transparent 0%, #050505 50%);
+            color: #b0b0b0;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        /* Hide categories by default, show all */
+        .gallery-item {
+            display: block;
+        }
+
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        nav {   
+            position: fixed;
+            width: 100%;
+            padding: 1.5rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #D4A574;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #D4A574;
+            transform: translateY(-2px);
+        }
+
+
+        .coffee-bean {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #D4A574;
+            border-radius: 50% 50% 30% 50%;
+            opacity: 0.3;
+            animation: float 8s infinite ease-in-out;
+        }
+
+         @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-50px) rotate(180deg);
+            }
+        } 
+
+        .bean1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .bean2 { top: 60%; left: 85%; animation-delay: 0s; }
+        .bean3 { top: 40%; right: 15%; animation-delay: 0s; }
+        .bean4 { top: 70%; right: 75%; animation-delay: 0s; }
+        .bean5 { top: 90%; right: 85%; animation-delay: 0s; }
+        .bean6 { top: 20%; right: 55%; animation-delay: 0s; }
+        .bean7 { top: 80%; right: 35%; animation-delay: 0s; }
+    </style>
+</head>
+<body>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <div class="coffee-bean bean1"></div>
+    <div class="coffee-bean bean2"></div>
+    <div class="coffee-bean bean3"></div>
+    <div class="coffee-bean bean4"></div>
+    <div class="coffee-bean bean5"></div>
+    <div class="coffee-bean bean6"></div>
+    <div class="coffee-bean bean7"></div>
+
+    <nav>
+        <div class="logo">☕ Café Aroma</div>
+        <ul class="nav-links">
+            <li><a href="ca2home.html">Home</a></li>
+            <li><a href="ca2menu.html">Menu</a></li>
+            <li><a href="ca3contact.html">Contact</a></li>
+            <li><a href="ca2order.html">Order online</a></li>
+        </ul>
+    </nav>
+
+    <div class="gallery-header">
+        <h1>Explore Our Cafe</h1>
+        <p>A visual journey through The Coffee Corner</p>
+    </div>
+
+    <div class="gallery-container">
+        <div class="intro-section">
+            <p>Step into our world of warmth, aroma, and community. From our carefully crafted interiors to our passionate baristas at work, discover what makes The Coffee Corner a special place to create memories.</p>
+        </div>
+
+        <div class="category-filter">
+            <button class="filter-btn active" onclick="filterGallery('all')">All</button>
+            <button class="filter-btn" onclick="filterGallery('interior')">Interior</button>
+            <button class="filter-btn" onclick="filterGallery('food')">Food & Drinks</button>
+            <button class="filter-btn" onclick="filterGallery('ambiance')">Ambiance</button>
+            <button class="filter-btn" onclick="filterGallery('events')">Events</button>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Interior Images -->
+            <div class="gallery-item" data-category="interior">
+                <div class="image-container">
+                    <!-- Replace src with your actual image URL -->
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800" alt="Cozy Interior">
+                    <div class="image-overlay">
+                        <div class="image-caption">Main Seating Area</div>
+                    </div>
+                </div>
+                <div class="item-info">
+                    <div class="item-title">Cozy Seating Area</div>
+                    <div class="item-description">Our main seating area with comfortable chairs and warm lighting, perfect for relaxing.</div>
+                    <span class="item-tag">Interior</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="interior">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800" alt="Counter">
+                    <div class="image-overlay">
+                        <div class="image-caption">Our Counter</div>
+                    </div>
+                </div>
+                <div class="item-info">
+                    <div class="item-title">Service Counter</div>
+                    <div class="item-description">Where the magic happens - our beautifully designed service counter.</div>
+                    <span class="item-tag">Interior</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="interior">
+                <div class="image-container">
+                    <div class="image-placeholder">🪟</div>
+                </div>
+                <div class="item-info">
+                    <div class="item-title">Window Seating</div>
+                    <div class="item-description">Natural light and street views make our window seats a favorite spot.</div>
+                    <span class="item-tag">Interior</span>
+                </div>
+            </div>
+
+            <!-- Food & Drinks -->
+            <div class="gallery-item" data-category="food">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800" alt="Coffee">
+                    <div class="image-overlay">
+                        <div class="image-caption">Signature Latte</div>
+                    </div>
+                </div>
+                <div class="item-info">
+                    <div class="item-title">Specialty Coffee</div>
+                    <div class="item-description">Our baristas craft each cup with precision and passion.</div>
+                    <span class="item-tag">Food & Drinks</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="food">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800" alt="Pastries">
+                    <div class="image-overlay">
+                        <div class="image-caption">Fresh Pastries</div>
+                    </div>
+                </div>
+                <div class="item-info">
+                    <div class="item-title">Baked Fresh Daily</div>
+                    <div class="item-description">Our selection of pastries, croissants, and baked goods.</div>
+                    <span class="item-tag">Food & Drinks</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="food">
+                <div class="image-container">
+                    <div class="image-placeholder">🥐</div>
+                </div>
+                <div class="item-info">
+                    <div class="item-title">Breakfast Selection</div>
+                    <div class="item-description">Start your day right with our delicious breakfast menu.</div>
+                    <span class="item-tag">Food & Drinks</span>
+                </div>
+            </div>
+
+            <!-- Ambiance -->
+            <div class="gallery-item" data-category="ambiance">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=800" alt="Ambiance">
+                    <div class="image-overlay">
+                        <div class="image-caption">Evening Vibes</div>
+                    </div>
+                </div>
+                <div class="item-info">
+                    <div class="item-title">Evening Atmosphere</div>
+                    <div class="item-description">Warm lights and cozy corners create the perfect evening ambiance.</div>
+                    <span class="item-tag">Ambiance</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="ambiance">
+                <div class="image-container">
+                    <div class="image-placeholder">🕯️</div>
+                </div>
+                <div class="item-info">
+                    <div class="item-title">Intimate Lighting</div>
+                    <div class="item-description">Carefully designed lighting sets the mood for any occasion.</div>
+                    <span class="item-tag">Ambiance</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="ambiance">
+                <div class="image-container">
+                    <div class="image-placeholder">🌿</div>
+                </div>
+                <div class="item-info">
+                    <div class="item-title">Green Touches</div>
+                    <div class="item-description">Plants and natural elements bring life to our space.</div>
+                    <span class="item-tag">Ambiance</span>
+                </div>
+            </div>
+
+            <!-- Events -->
+            <div class="gallery-item" data-category="events">
+                <div class="image-container">
+                    <div class="image-placeholder">🎉</div>
+                </div>
+                <div class="item-info">
+                    <div class="item-title">Private Events</div>
+                    <div class="item-description">Host your special occasions in our beautiful private space.</div>
+                    <span class="item-tag">Events</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="events">
+                <div class="image-container">
+                    <div class="image-placeholder">🎵</div>
+                </div>
+                <div class="item-info">
+                    <div class="item-title">Live Music Nights</div>
+                    <div class="item-description">Enjoy live acoustic performances every Friday evening.</div>
+                    <span class="item-tag">Events</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="events">
+                <div class="image-container">
+                    <div class="image-placeholder">📚</div>
+                </div>
+                <div class="item-info">
+                    <div class="item-title">Book Club Meetings</div>
+                    <div class="item-description">Our cafe hosts monthly book club gatherings.</div>
+                    <span class="item-tag">Events</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Section -->
+        <div class="featured-section">
+            <h2>Experience The Difference</h2>
+            <p>Every corner of our cafe tells a story. From the aroma of freshly brewed coffee to the warmth of our community, we've created a space where memories are made. Come visit us and be part of our story.</p>
+            <a href="#" class="visit-btn">Visit Us Today</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 The Coffee Corner. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter items
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

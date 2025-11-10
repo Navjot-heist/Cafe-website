@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Coffee Corner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #e0e0e0;
+             background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
+            overflow-x: hidden;
+        }
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 1.5rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #D4A574;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #D4A574;
+            transform: translateY(-2px);
+        }
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8)), 
+                     center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(212, 165, 116, 0.2), transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            margin-left: -700px;
+            letter-spacing: 3px;
+           background: linear-gradient(45deg, #d4a574, #f4d03f, #d4a574);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .hero-content p {
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
+            font-style: italic;
+            color: #f0e6d2;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #d4a574, #c4956a);
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-left:-870px ;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212, 165, 116, 0.6);
+            background: linear-gradient(135deg, #e0b584, #d4a574);
+        }
+
+        .features {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
+        }
+
+        .feature {
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .feature:hover::before {
+            left: 100%;
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 165, 116, 0.3);
+            border-color: rgba(212, 165, 116, 0.5);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 5px 15px rgba(212, 165, 116, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #D4A574;
+            font-weight: 600;
+        }
+
+        .feature p {
+            color: #b0b0b0;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .about {
+            background: linear-gradient(135deg, #1a1410 0%, #0a0a0a 100%);
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #D4A574, transparent);
+        }
+
+        .about h2 {
+            font-size: 3.5rem;
+            margin-bottom: 2.5rem;
+            color: #D4A574;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #c0c0c0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        footer {
+            background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+            color: #b0b0b0;
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        footer p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        footer p:hover {
+            color: #D4A574;
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #D4A574;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+           .coffee-bean {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #D4A574;
+            border-radius: 50% 50% 30% 50%;
+            opacity: 0.3;
+            animation: float 8s infinite ease-in-out;
+        }
+          @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+            }
+        } 
+
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 25%; animation-delay: 3s; }
+        .particle:nth-child(3) { left: 40%; animation-delay: 6s; }
+        .particle:nth-child(4) { left: 60%; animation-delay: 2s; }
+        .particle:nth-child(5) { left: 75%; animation-delay: 8s; }
+        .particle:nth-child(6) { left: 90%; animation-delay: 4s; }
+
+
+
+.bean1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .bean2 { top: 60%; left: 85%; animation-delay: 0s; }
+        .bean3 { top: 40%; right: 15%; animation-delay: 0s; }
+        .bean4 { top: 70%; right: 75%; animation-delay: 0s; }
+        .bean5 { top: 90%; right: 85%; animation-delay: 0s; }
+
+    </style>
+</head>
+<body>
+    <div class="coffee-bean bean1"></div>
+    <div class="coffee-bean bean2"></div>
+    <div class="coffee-bean bean3"></div>
+     <div class="coffee-bean bean4"></div>
+    <div class="coffee-bean bean5"></div>
+
+    <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    <nav>
+        <div class="logo">☕ Café Aroma</div>
+        <ul class="nav-links">
+            <li><a href="ca2home.html">Home</a></li>
+            <li><a href="ca2menu.html">Menu</a></li>
+            <li><a href="ca3contact.html">Contact</a></li>
+            <li><a href="ca2order.html">Order online</a></li>
+        </ul>
+    </nav>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Café Aroma</h1>
+            <a href="ca2table.html" class="cta-button">Book your table</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature">
+            <div class="feature-icon">☕</div>
+            <h3>Premium Coffee</h3>
+            <p>Handpicked beans from the finest coffee regions, roasted to perfection for an unforgettable experience.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">🥐</div>
+            <h3>Fresh Pastries</h3>
+            <p>Baked daily in-house with love and the finest ingredients, creating moments of pure indulgence.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">🏡</div>
+            <h3>Cozy Atmosphere</h3>
+            <p>A warm and welcoming space perfect for work, reading, or catching up with friends in style.</p>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>Our Story</h2>
+        <p>
+            Founded in 2020, The Coffee Corner has been serving the community with passion and dedication. 
+            We believe that great coffee brings people together. Our baristas are trained to craft each cup 
+            with care, ensuring every visit is a memorable experience. Come visit us and become part of our story.
+        </p>
+    </section>
+
+    <footer>
+        <p>📍 123 Main Street, Your City</p>
+        <p>📞 (555) 123-4567</p>
+        <p>&copy; 2024 The Coffee Corner. All rights reserved.</p>
+    </footer>
+</body>
+</html>

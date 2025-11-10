@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu - The Coffee Corner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+           font-family: Arial, Helvetica, sans-serif;
+            color: #e0e0e0;
+             background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
+            min-height: 100vh;
+        }
+
+        .menu-header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(180deg, rgba(212, 165, 116, 0.1) 0%, transparent 100%);
+        }
+
+        .menu-header h1 {
+            font-size: 4rem;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #d4a574, #f4d03f, #d4a574);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .menu-header p {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            font-style: italic;
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px 100px;
+        }
+
+        .menu-category {
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-title {
+            font-size: 2.5rem;
+            color: #d4a574;
+            margin-bottom: 40px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4a574, transparent);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .menu-item:hover::before {
+            left: 100%;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212, 165, 116, 0.3);
+            border-color: rgba(212, 165, 116, 0.5);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .item-name {
+            font-size: 1.5rem;
+            color: #f0e6d2;
+            font-weight: 600;
+        }
+
+        .item-price {
+            font-size: 1.4rem;
+            color: #d4a574;
+            font-weight: 700;
+        }
+
+        .item-description {
+            color: #b0b0b0;
+            line-height: 1.6;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .item-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.2), rgba(212, 165, 116, 0.1));
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #d4a574;
+            margin-top: 8px;
+        }
+
+        .special-item {
+            border: 2px solid rgba(244, 208, 63, 0.4);
+            background: rgba(244, 208, 63, 0.05);
+        }
+
+        .special-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #f4d03f, #d4a574);
+            color: #000;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            background: linear-gradient(180deg, transparent 0%, #050505 50%);
+            color: #b0b0b0;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: #d4a574;
+            border-radius: 50%;
+            opacity: 0.3;
+            pointer-events: none;
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% { opacity: 0.3; }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .particle:nth-child(1) { left: 15%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 35%; animation-delay: 4s; }
+        .particle:nth-child(3) { left: 55%; animation-delay: 8s; }
+        .particle:nth-child(4) { left: 75%; animation-delay: 2s; }
+        .particle:nth-child(5) { left: 90%; animation-delay: 6s; }
+
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 1.5rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #D4A574;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #D4A574;
+            transform: translateY(-2px);
+        }
+
+         .coffee-bean {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #D4A574;
+            border-radius: 50% 50% 30% 50%;
+            opacity: 0.3;
+            animation: float 8s infinite ease-in-out;
+        }
+
+         @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+            }
+        } 
+
+.bean1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .bean2 { top: 80%; left: 95%; animation-delay: 0s; }
+        .bean3 { top: 40%; right: 15%; animation-delay: 0s; }
+        .bean4 { top: 55%; right: 75%; animation-delay: 0s; }
+        .bean5 { top: 90%; right: 95%; animation-delay: 0s; }
+        .bean6 { top: 20%; right: 55%; animation-delay: 0s; }
+
+    </style>
+</head>
+<body>
+    <div class="coffee-bean bean1"></div>
+    <div class="coffee-bean bean2"></div>
+    <div class="coffee-bean bean3"></div>
+    <div class="coffee-bean bean4"></div>
+    <div class="coffee-bean bean5"></div>
+    <div class="coffee-bean bean6"></div>
+
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <nav>
+        <div class="logo">☕ Café Aroma</div>
+        <ul class="nav-links">
+            <li><a href="ca2home.html">Home</a></li>
+            <li><a href="ca2menu.html">Menu</a></li>
+            <li><a href="ca3contact.html">Contact</a></li>
+            <li><a href="ca2order.html">Order online</a></li>
+        </ul>
+    </nav>
+
+    <div class="menu-header">
+        <h1>Our Menu</h1>
+        <p>Crafted with passion, served with love</p>
+    </div>
+
+    <div class="menu-container">
+        <!-- Coffee Section -->
+        <div class="menu-category">
+            <h2 class="category-title">☕ Coffee</h2>
+            <div class="menu-grid">
+                <div class="menu-item special-item">
+                    <span class="special-badge">Popular</span>
+                    <div class="item-header">
+                        <h3 class="item-name">Espresso</h3>
+                        <span class="item-price">₹150</span>
+                    </div>
+                    <p class="item-description">Rich and bold shot of perfectly extracted espresso from premium arabica beans.</p>
+                    <span class="item-badge">Hot</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h3 class="item-name">Cappuccino</h3>
+                        <span class="item-price">₹180</span>
+                    </div>
+                    <p class="item-description">Espresso topped with steamed milk and a thick layer of velvety foam.</p>
+                    <span class="item-badge">Hot</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h3 class="item-name">Latte</h3>
+                        <span class="item-price">₹110</span>
+                    </div>
+                    <p class="item-description">Smooth espresso with steamed milk, topped with delicate microfoam.</p>
+                    <span class="item-badge">Hot</span> <span class="item-badge">Iced</span>
+                </div>
+
+                <div class="menu-item special-item">
+                    <span class="special-badge">Chef's Special</span>
+                    <div class="item-header">
+                        <h3 class="item-name">Caramel Macchiato</h3>
+                        <span class="item-price">₹220</span>
+                    </div>
+                    <p class="item-description">Espresso with vanilla syrup, steamed milk, and rich caramel drizzle.</p>
+                    <span class="item-badge">Hot</span> <span class="item-badge">Iced</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h3 class="item-name">Mocha</h3>
+                        <span class="item-price">₹200</span>
+                    </div>
+                    <p class="item-description">Espresso with chocolate syrup, steamed milk, and whipped cream.</p>
+                    <span class="item-badge">Hot</span> <span class="item-badge">Iced</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h3 class="item-name">Americano</h3>
+                        <span class="item-price">₹190</span>
+                    </div>
+                    <p class="item-description">Espresso diluted with hot water for a smooth, clean taste.</p>
+                    <span class="item-badge">Hot</span> <span class="item-badge">Iced</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pastries Section -->
+        <div class="menu-category">
+            <h2 class="category-title">🥐 Pastries & Baked Goods</h2>
+            <div class="menu-grid">
+                <div class="menu-item special-item">
+                    <span class="special-badge">Fresh Daily</span>
+                    <div class="item-header">
+                        <h3 class="item-name">Croissant</h3>
+                        <span class="item-price">₹250</span>
+                    </div>
+                    <p class="item-description">Buttery, flaky French croissant baked fresh every morning.</p>
+                    <span class="item-badge">Veg</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h3 class="item-name">Chocolate Muffin</h3>
+                        <span class="item-price">₹280</span>
+                    </div>
+                    <p class="item-description">Moist chocolate muffin loaded with chocolate chips.</p>
+                    <span class="item-badge">Veg</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h3 class="item-name">Blueberry Scone</h3>
+                        <span class="item-price">₹170</span>
+                    </div>
+                    <p class="item-description">Traditional scone with fresh blueberries and a sweet glaze.</p>
+                    <span class="item-badge">Veg</span>
+                </div>
+
+                <div class="menu-item special-item">
+                    <span class="special-badge">Bestseller</span>
+                    <div class="item-header">
+                        <h3 class="item-name">Cinnamon Roll</h3>
+                        <span class="item-price">₹220</span>
+                    </div>
+                    <p class="item-description">Warm, gooey cinnamon roll with cream cheese frosting.</p>
+                    <span class="item-badge">Veg</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h3 class="item-name">Banana Bread</h3>
+                        <span class="item-price">₹220</span>
+                    </div>
+                    <p class="item-description">Homemade banana bread with walnuts and a hint of cinnamon.</p>
+                    <span class="item-badge">Veg</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h3 class="item-name">Almond Biscotti</h3>
+                        <span class="item-price">₹310</span>
+                    </div>
+                    <p class="item-description">Crunchy Italian biscotti perfect for dipping in coffee.</p>
+                    <span class="item-badge">Veg</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Specialty Drinks Section -->
+        <div class="menu-category">
+            <h2 class="category-title">🍹 Specialty Drinks</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h3 class="item-name">Chai Latte</h3>
+                        <span class="item-price">₹90</span>
+                    </div>
+                    <p class="item-description">Aromatic blend of spiced tea with steamed milk.</p>
+                    <span class="item-badge">Hot</span> <span class="item-badge">Iced</span>
+                </div>
+
+                <div class="menu-item special-item">
+                    <span class="special-badge">Seasonal</span>
+                    <div class="item-header">
+                        <h3 class="item-name">Matcha Latte</h3>
+                        <span class="item-price">₹100</span>
+                    </div>
+                    <p class="item-description">Premium Japanese matcha whisked with steamed milk.</p>
+                    <span class="item-badge">Hot</span> <span class="item-badge">Iced</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h3 class="item-name">Hot Chocolate</h3>
+                        <span class="item-price">₹110</span>
+                    </div>
+                    <p class="item-description">Rich Belgian chocolate with steamed milk and whipped cream.</p>
+                    <span class="item-badge">Hot</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h3 class="item-name">Fresh Juice</h3>
+                        <span class="item-price">₹80</span>
+                    </div>
+                    <p class="item-description">Daily selection of freshly squeezed fruit juices.</p>
+                    <span class="item-badge">Cold</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h3 class="item-name">Smoothie Bowl</h3>
+                        <span class="item-price">₹200</span>
+                    </div>
+                    <p class="item-description">Acai or mixed berry smoothie topped with granola and fresh fruits.</p>
+                    <span class="item-badge">Cold</span> <span class="item-badge">Vegan</span>
+                </div>
+
+                <div class="menu-item special-item">
+                    <span class="special-badge">New</span>
+                    <div class="item-header">
+                        <h3 class="item-name">Lavender Lemonade</h3>
+                        <span class="item-price">₹160</span>
+                    </div>
+                    <p class="item-description">Refreshing lemonade infused with house-made lavender syrup.</p>
+                    <span class="item-badge">Cold</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>📍 123 Main Street, Your City</p>
+        <p>📞 (555) 123-4567</p>
+        <p>&copy; 2024 The Coffee Corner. All rights reserved.</p>
+    </footer>
+</body>
+</html>

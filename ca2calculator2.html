@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate Your Bill - The Coffee Corner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1410 50%, #0a0a0a 100%);
+            min-height: 100vh;
+        }
+
+        .calculator-header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(180deg, rgba(212, 165, 116, 0.1) 0%, transparent 100%);
+        }
+
+        .calculator-header h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #d4a574, #f4d03f, #d4a574);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .calculator-header p {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            font-style: italic;
+        }
+
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px 100px;
+        }
+
+        .calculator-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #d4a574;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .calc-display {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(212, 165, 116, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: right;
+            font-size: 2.5rem;
+            color: #d4a574;
+            font-weight: 700;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .calc-btn {
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 12px;
+            color: #e0e0e0;
+            font-size: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calc-btn:hover {
+            background: rgba(212, 165, 116, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .calc-btn.operator {
+            background: rgba(212, 165, 116, 0.2);
+            color: #d4a574;
+        }
+
+        .calc-btn.clear {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            grid-column: span 2;
+        }
+
+        .calc-btn.equals {
+            background: linear-gradient(135deg, #d4a574, #c4956a);
+            color: white;
+            grid-column: span 2;
+        }
+
+        .calc-btn.equals:hover {
+            box-shadow: 0 8px 20px rgba(212, 165, 116, 0.5);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 165, 116, 0.3);
+            border-color: rgba(212, 165, 116, 0.5);
+        }
+
+        .item-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .item-name {
+            font-size: 1.3rem;
+            color: #f0e6d2;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .item-price {
+            font-size: 1.5rem;
+            color: #d4a574;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .add-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #d4a574, #c4956a);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.5);
+        }
+
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: #d4a574;
+            border-radius: 50%;
+            opacity: 0.3;
+            pointer-events: none;
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% { opacity: 0.3; }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .particle:nth-child(1) { left: 15%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 35%; animation-delay: 4s; }
+        .particle:nth-child(3) { left: 55%; animation-delay: 8s; }
+        .particle:nth-child(4) { left: 75%; animation-delay: 2s; }
+        .particle:nth-child(5) { left: 90%; animation-delay: 6s; }
+
+        footer {
+            background: linear-gradient(180deg, transparent 0%, #050505 50%);
+            color: #b0b0b0;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .calculator-header h1 {
+                font-size: 2.5rem;
+            }
+            .calc-buttons {
+                gap: 10px;
+            }
+            .calc-btn {
+                padding: 20px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <div class="calculator-header">
+        <h1>Calculate Your Bill</h1>
+        <p>Use the calculator for quick calculations</p>
+    </div>
+
+    <div class="main-container">
+        <!-- Calculator Section -->
+        <div class="calculator-box">
+            <div class="section-title">🔢 Calculator</div>
+            <div class="calc-display" id="display">0</div>
+            <div class="calc-buttons">
+                <button class="calc-btn clear" onclick="display.textContent='0'">C</button>
+                <button class="calc-btn operator" onclick="display.textContent+='/'">÷</button>
+                <button class="calc-btn operator" onclick="display.textContent+='*'">×</button>
+                <button class="calc-btn" onclick="addNum('7')">7</button>
+                <button class="calc-btn" onclick="addNum('8')">8</button>
+                <button class="calc-btn" onclick="addNum('9')">9</button>
+                <button class="calc-btn operator" onclick="display.textContent+='-'">−</button>
+                <button class="calc-btn" onclick="addNum('4')">4</button>
+                <button class="calc-btn" onclick="addNum('5')">5</button>
+                <button class="calc-btn" onclick="addNum('6')">6</button>
+                <button class="calc-btn operator" onclick="display.textContent+='+'">+</button>
+                <button class="calc-btn" onclick="addNum('1')">1</button>
+                <button class="calc-btn" onclick="addNum('2')">2</button>
+                <button class="calc-btn" onclick="addNum('3')">3</button>
+                <button class="calc-btn" onclick="addNum('0')">0</button>
+                <button class="calc-btn" onclick="display.textContent+='.'">.</button>
+                <button class="calc-btn equals" onclick="calculate()">=</button>
+            </div>
+        </div>
+
+        <!-- Menu Items -->
+        <div class="calculator-box">
+            <div class="section-title">☕ Our Menu</div>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="item-icon">☕</div>
+                    <div class="item-name">Espresso</div>
+                    <div class="item-price">₹150</div>
+                    <button class="add-btn" onclick="addToCalc(3.50)">Add to Calculator</button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-icon">☕</div>
+                    <div class="item-name">Cappuccino</div>
+                    <div class="item-price">₹180</div>
+                    <button class="add-btn" onclick="addToCalc(4.50)">Add to Calculator</button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-icon">☕</div>
+                    <div class="item-name">Latte</div>
+                    <div class="item-price">₹110</div>
+                    <button class="add-btn" onclick="addToCalc(4.75)">Add to Calculator</button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-icon">☕</div>
+                    <div class="item-name">Mocha</div>
+                    <div class="item-price">₹200</div>
+                    <button class="add-btn" onclick="addToCalc(5.00)">Add to Calculator</button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-icon">🥐</div>
+                    <div class="item-name">Croissant</div>
+                    <div class="item-price">₹250</div>
+                    <button class="add-btn" onclick="addToCalc(3.25)">Add to Calculator</button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-icon">🧁</div>
+                    <div class="item-name">Chocolate Muffin</div>
+                    <div class="item-price">₹280</div>
+                    <button class="add-btn" onclick="addToCalc(3.50)">Add to Calculator</button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-icon">🥐</div>
+                    <div class="item-name">Cinnamon Roll</div>
+                    <div class="item-price">₹220</div>
+                    <button class="add-btn" onclick="addToCalc(4.25)">Add to Calculator</button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-icon">🍵</div>
+                    <div class="item-name">Chai Latte</div>
+                    <div class="item-price">₹90</div>
+                    <button class="add-btn" onclick="addToCalc(4.50)">Add to Calculator</button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-icon">🍵</div>
+                    <div class="item-name">Matcha Latte</div>
+                    <div class="item-price">₹100</div>
+                    <button class="add-btn" onclick="addToCalc(5.00)">Add to Calculator</button>
+                </div>
+
+                <div class="menu-card">
+                    <div class="item-icon">🥣</div>
+                    <div class="item-name">Smoothie Bowl</div>
+                    <div class="item-price">₹200</div>
+                    <button class="add-btn" onclick="addToCalc(6.50)">Add to Calculator</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 The Coffee Corner. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function addNum(n) {
+            if (display.textContent === '0') {
+                display.textContent = n;
+            } else {
+                display.textContent += n;
+            }
+        }
+
+        function calculate() {
+            try {
+                display.textContent = eval(display.textContent);
+            } catch {
+                display.textContent = 'Error';
+            }
+        }
+
+        function addToCalc(price) {
+            if (display.textContent === '0') {
+                display.textContent = price;
+            } else {
+                display.textContent += '+' + price;
+            }
+        }
+    </script>
+</body>
+</html>
